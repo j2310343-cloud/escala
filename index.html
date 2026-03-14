@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala AABB Aracaju - Oficial</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>AABB ARACAJU</h2>
+                <input type="password" id="adminPass" class="admin-pass" placeholder="Senha Administrativa">
+            </div>
+
+            <div class="sidebar-scrollable">
+                <details open>
+                    <summary>1. Período da Escala</summary>
+                    <div class="admin-panel">
+                        <div class="field">
+                            <label>Data ou Fim de Semana</label>
+                            <input type="text" id="inputDataEscala" placeholder="Ex: 14 e 15 de Março">
+                            <button onclick="window.salvarDataFirebase()" style="margin-top:5px; width:100%; font-size:0.7rem; background: var(--aabb-azul);">Atualizar Data</button>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>2. Cadastrar Funcionário</summary>
+                    <div class="admin-panel">
+                        <div class="field">
+                            <label>Nome Completo</label>
+                            <input type="text" id="cadNome" placeholder="Ex: João Silva">
+                        </div>
+                        <div class="field">
+                            <label>Setor</label>
+                            <div class="input-group">
+                                <input type="text" id="cadSetor" placeholder="Ex: Secretaria">
+                                <button onclick="window.salvarNoCadastro()">OK</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <details open>
+                    <summary>3. Lançar na Escala</summary>
+                    <div class="admin-panel">
+                        <div class="field">
+                            <label>Selecionar Funcionário</label>
+                            <div class="input-group">
+                                <select id="selectFuncionario">
+                                    <option value="">Carregando...</option>
+                                </select>
+                                <button onclick="window.adicionarAoQuadro()" class="btn-add-board">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>4. Gerenciar Cadastros</summary>
+                    <div class="admin-panel">
+                        <div id="listaGerenciarCadastro" class="lista-admin-pessoal"></div>
+                    </div>
+                </details>
+
+                <div class="contador-card">
+                    <div class="contador-header"><h4>Frequência de Folgas</h4></div>
+                    <div id="listaFrequencia" class="contador-body"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="footer-buttons">
+                    <button id="btnDownload" class="btn-download">Gerar Imagem (JPG)</button>
+                    <button onclick="window.limparQuadro()" class="btn-clear">Limpar Quadro</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="board-wrapper">
+            <div id="quadro" class="cork-board tema-cortica">
+                <img src="Logo AABB 80 anos.jpg" class="logo-aabb" alt="Logo AABB">
+                
+                <h1 class="titulo-quadro">ESCALADO</h1>
+                <h2 id="exibicaoData" class="data-quadro"></h2>
+                
+                <div id="containerPostIts" class="area-postits"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
